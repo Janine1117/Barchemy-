@@ -8,7 +8,7 @@ const sections: LegalSection[] = [
   {
     heading: "What the experience offers",
     paragraphs: [
-      "Barchemy provides beverage recipes, guided mixing, an introductory J.Bink chat experience, mixology lessons, My Bar inventory tools, and a Memory Wall. Some features and seasonal environments are previews or remain in development. Open-ended AI conversation is not yet available.",
+      "Barchemy provides beverage recipes, guided mixing, an introductory J.Bink chat experience, mixology lessons, My Bar inventory tools, and a Memory Wall. The introductory chat allowance is ten responses per browser where local storage is available, or per mounted session otherwise. No subscription or purchase is required for the free preview. Some features and seasonal environments are previews or remain in development. Open-ended AI conversation is not yet available.",
       "Barchemy does not sell or deliver alcoholic beverages. Recipes and educational content are for general information, not medical or professional advice. Check ingredients for allergies and use your own judgment."
     ]
   },
@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
   {
     heading: "Barchemy Founder’s Access",
     paragraphs: [
-      "Founder’s Access costs $9.99 USD as a single, non-recurring purchase, plus any applicable tax shown at checkout. It includes a digital welcome card, early product updates, and opportunities to share feedback about Barchemy.",
+      "Founder’s Access is not currently offered for purchase in the free preview. The planned price is $9.99 USD as a single, non-recurring purchase, plus any applicable tax shown at checkout. It includes a digital welcome card, early product updates, and opportunities to share feedback about Barchemy.",
       "Founder’s Access is a supporter offering. It is not an investment, ownership stake, guaranteed future feature, lifetime premium subscription, or promise of priority access to features that do not yet exist. Current free app features remain available without this purchase. Payments are processed by Stripe."
     ]
   },
