@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
   },
   {
     heading: "Browser storage and accounts",
-    paragraphs: ["Barchemy uses browser storage to keep some device-specific features working between visits. Supabase may use browser storage to maintain a signed-in session. Clearing browser data may remove local inventories and memories. If you are signed in, account-based memories can remain available through Supabase when the service is configured and reachable."]
+    paragraphs: ["Barchemy uses browser storage to keep some device-specific features working between visits, including the number of complimentary J.Bink responses used on this browser. Supabase may use browser storage to maintain a signed-in session. Clearing browser data may remove local inventories and memories. If you are signed in, account-based memories can remain available through Supabase when the service is configured and reachable."]
   },
   {
     heading: "Retention and your choices",
