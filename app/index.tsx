@@ -3,9 +3,11 @@ import { StyleSheet, Text, View } from "react-native";
 
 export default function Welcome() {
   return <View style={s.container}>
-    <Text style={s.eyebrow}>WELCOME TO BARCHEMY</Text>
+    <Text style={s.eyebrow}>WELCOME TO BARCHEMY PREVIEW</Text>
     <Text style={s.title}>Your bar. Your moment. Your magic.</Text>
-    <Link href="/experience" style={s.button}>ENTER BARCHEMY</Link>
+    <Text style={s.toast}>Explore for free. No payment required. Founder’s Edition and AI Premium are coming soon.</Text>
+    <Link href="/experience" style={s.button}>ENTER FREE PREVIEW · 21+</Link>
+    <Text style={s.toast}>By entering, you confirm you are of legal drinking age where you live (21+ in the US). Enjoy responsibly. Never drink and drive.</Text>
     <View style={s.policyLinks}>
       <Link href="/terms" style={s.policyLink}>TERMS</Link>
       <Link href="/privacy" style={s.policyLink}>PRIVACY</Link>
