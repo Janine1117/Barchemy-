@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
@@ -21,12 +21,19 @@ export function ErrorBoundary({error,retry}:{error:Error;retry:()=>void}) {
 export default function Ask() {
  const [draft,setDraft]=useState("");
  const [messages,setMessages]=useState<Message[]>([]);
+ const [used,setUsed]=useState(0);
+ const [ready,setReady]=useState(false);
+ const count=useRef(0);
+ useEffect(()=>{ try { const n=Number(globalThis.localStorage?.getItem("barchemy.preview.responses.v1") || 0); count.current=Number.isFinite(n)?Math.min(10,Math.max(0,Math.floor(n))):0; } catch {} setUsed(count.current); setReady(true); },[]);
  function send() {
    const text=draft.trim();
-   if(!text)return;
+   if(!text || !ready || count.current>=10)return;
    const previousMood=[...messages].reverse().find(item=>item.from==="jbink"&&item.mood)?.mood;
    const {response,mood}=guidedResponse(text,previousMood);
    setMessages(previous=>[...previous.slice(-18),{from:"guest",text},{from:"jbink",text:response,mood}]);
+   count.current+=1;
+   setUsed(count.current);
+   try { globalThis.localStorage?.setItem("barchemy.preview.responses.v1",String(count.current)); } catch {}
    setDraft("");
  }
  return <ScrollView style={styles.page} contentContainerStyle={styles.content}>
@@ -40,8 +47,10 @@ export default function Ask() {
      <Text style={styles.copy}>{item.text}</Text>
      {item.mood ? <Link href={{pathname:"/first-pour",params:{mood:item.mood}}} style={styles.link}>OPEN GUIDED RECIPE →</Link> : null}
    </View>)}
-   <TextInput accessibilityLabel="Message J.Bink" value={draft} onChangeText={setDraft} onSubmitEditing={send} returnKeyType="send" placeholder="Ask J.Bink a question..." placeholderTextColor="#BDB4BE" style={styles.input}/>
-   <Pressable accessibilityRole="button" onPress={send} style={styles.button}><Text style={styles.buttonText}>SEND MESSAGE →</Text></Pressable>
+   <Text style={styles.eyebrow}>{ready ? `${10-used} OF 10 COMPLIMENTARY RESPONSES REMAIN` : "LOADING PREVIEW"}</Text>
+   {used>=10 ? <View style={styles.card}><Text style={styles.title}>Good taste deserves an encore.</Text><Text style={styles.copy}>You have enjoyed your ten complimentary guided responses. Founder’s Edition and expanded J.Bink conversations are coming soon. No purchase is required to continue exploring recipes and Academy.</Text><Link href="/experience" style={styles.link}>KEEP EXPLORING →</Link></View> : <>
+   <TextInput editable={ready} maxLength={500} accessibilityLabel="Message J.Bink" value={draft} onChangeText={setDraft} onSubmitEditing={send} returnKeyType="send" placeholder="Ask J.Bink a question..." placeholderTextColor="#BDB4BE" style={styles.input}/>
+   <Pressable accessibilityRole="button" disabled={!ready} onPress={send} style={styles.button}><Text style={styles.buttonText}>SEND MESSAGE →</Text></Pressable></>}
    <Text style={styles.eyebrow}>CHOOSE A MOOD</Text>
    {choices.map(item=><Link key={item.mood} href={{pathname:"/first-pour",params:{mood:item.mood}}} style={styles.choice}>{item.label} →</Link>)}
    <Link href="/my-bar" style={styles.link}>VISIT MY BAR →</Link>
