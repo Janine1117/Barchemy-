@@ -63,7 +63,10 @@ const server = http.createServer((req, res) => {
       if (answer !== 'A small amount of syrup') await page.getByRole('button', { name: 'NEXT LESSON' }).click();
     }
     await visible('All three lessons completed!');
+    console.log('Academy before reload', await page.evaluate(() => localStorage.getItem('barchemy.academy.completed.v1')));
     await page.reload();
+    await page.waitForTimeout(1000);
+    console.log('Academy after reload', page.url(), await page.evaluate(() => localStorage.getItem('barchemy.academy.completed.v1')), await body());
     await visible('All three lessons completed!');
     console.log('PASS: six scenes, Academy navigation and lesson persistence');
     for (const [mood, name, ingredient] of [
