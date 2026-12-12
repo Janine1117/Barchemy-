@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const go = async route => { const response = await page.goto(base + route); assert.equal(response.status(), 200); };
-    const visible = text => page.getByText(text, { exact: true }).waitFor({ state: 'visible' });
+    const visible = text => page.getByText(text, { exact: true }).filter({ visible: true }).waitFor({ state: 'visible' });
     const body = () => page.locator('body').innerText();
     await go('/memory');
     await page.getByRole('button', { name: 'I CONFIRM I AM OF LEGAL DRINKING AGE', exact: true }).waitFor();
