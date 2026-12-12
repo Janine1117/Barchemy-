@@ -55,18 +55,17 @@ export default function Academy() {
     } catch {}
     setReady(true);
   },[]);
+  useEffect(()=>{
+    if(!ready)return;
+    try {(globalThis as any).localStorage?.setItem(PROGRESS_KEY,JSON.stringify(completed));}catch {}
+  },[completed,ready]);
   const lesson = lessons[active];
   const isCorrect = answer === lesson.correct;
   const finished = completed.length === lessons.length;
 
   function chooseAnswer(index: number) {
     setAnswer(index);
-    if (index === lesson.correct) {
-      const next = completed.includes(active) ? completed : [...completed, active];
-      // Persist before displaying completion so an immediate reload keeps the answer.
-      try { (globalThis as any).localStorage?.setItem(PROGRESS_KEY, JSON.stringify(next)); } catch {}
-      setCompleted(next);
-    }
+    if (index === lesson.correct) setCompleted(previous => previous.includes(active) ? previous : [...previous, active]);
   }
 
   function selectLesson(index: number) {
@@ -100,7 +99,7 @@ export default function Academy() {
         <Text style={s.eyebrow}>CHECK YOUR KNOWLEDGE</Text>
         <Text style={s.question}>{lesson.question}</Text>
         {lesson.answers.map((choice,index) => (
-          <Pressable key={choice} accessibilityRole="button" disabled={!ready} onPress={()=>chooseAnswer(index)} style={answer===index ? {...s.answer,...s.selectedAnswer} : s.answer}>
+          <Pressable key={choice} accessibilityRole="button" onPress={()=>chooseAnswer(index)} style={answer===index ? {...s.answer,...s.selectedAnswer} : s.answer}>
             <Text style={s.answerText}>{choice}</Text>
           </Pressable>
         ))}
