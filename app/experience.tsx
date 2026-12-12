@@ -20,7 +20,7 @@ export default function Experience() {
         <Text style={s.brand}>BARCHEMY</Text>
         <Link href="/" style={s.back}>← WELCOME</Link>
       </View>
-      <Text style={s.eyebrow}>THE BARCHEMY EXPERIENCE</Text>
+      <Text style={s.eyebrow}>THE BARCHEMY FREE PREVIEW</Text>
       <Text style={s.title}>Where every pour becomes a story.</Text>
       <Text style={s.intro}>Welcome to a world of discovery, creativity, and memorable moments. J.Bink's Bar is just one destination.</Text>
 
@@ -69,6 +69,9 @@ export default function Experience() {
         <Text style={s.previewNote}>Visual environments and themed recipe collections are still in development.</Text>
       </View>
 
+      <Text style={s.section}>COMING SOON</Text>
+      <View style={s.planned}><Text style={s.plannedTitle}>FOUNDER’S EDITION</Text><Text style={s.plannedBody}>A future supporter edition with a digital welcome card, early product updates and opportunities to share feedback. No payment is required during the free preview.</Text></View>
+      <View style={s.planned}><Text style={s.plannedTitle}>J.BINK AI PREMIUM</Text><Text style={s.plannedBody}>Expanded conversation and saved personalized responses are planned, not currently available.</Text></View>
       <Text style={s.section}>MORE OF THE BARCHEMY WORLD</Text>
       <View style={s.planned}>
         <Text style={s.plannedTitle}>PARTY PLANNER  ·  COMING SOON</Text>
