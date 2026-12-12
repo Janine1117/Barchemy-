@@ -29,6 +29,7 @@ const server = http.createServer((req, res) => {
     await page.getByRole('button', { name: 'I CONFIRM I AM OF LEGAL DRINKING AGE', exact: true }).waitFor();
     assert.equal(await page.getByText('Capture the magic.', { exact: true }).isVisible(), false);
     await page.getByRole('link', { name: 'PRIVACY', exact: true }).click();
+    await page.waitForURL(base + '/privacy');
     await visible('Privacy Policy');
     await go('/ask');
     await page.getByRole('button', { name: 'I CONFIRM I AM OF LEGAL DRINKING AGE', exact: true }).click();
@@ -57,16 +58,14 @@ const server = http.createServer((req, res) => {
       if (i < 6) await page.getByRole('button', { name: 'CONTINUE' }).click();
     }
     await page.getByRole('link', { name: 'EXPLORE BARCHEMY ACADEMY' }).click();
+    await page.waitForURL(base + '/academy');
     await visible('Learn the art of the pour.');
     for (const answer of ['Measuring ingredients', 'Shake with ice', 'A small amount of syrup']) {
       await page.getByRole('button', { name: answer, exact: true }).click();
       if (answer !== 'A small amount of syrup') await page.getByRole('button', { name: 'NEXT LESSON' }).click();
     }
     await visible('All three lessons completed!');
-    console.log('Academy before reload', await page.evaluate(() => localStorage.getItem('barchemy.academy.completed.v1')));
     await page.reload();
-    await page.waitForTimeout(1000);
-    console.log('Academy after reload', page.url(), await page.evaluate(() => localStorage.getItem('barchemy.academy.completed.v1')), await body());
     await visible('All three lessons completed!');
     console.log('PASS: six scenes, Academy navigation and lesson persistence');
     for (const [mood, name, ingredient] of [
@@ -82,6 +81,7 @@ const server = http.createServer((req, res) => {
       await visible('GUIDED MIXING · STEP 2 OF 6');
       await page.getByRole('button', { name: 'SAVE TO MEMORY WALL', exact: true }).click();
       await page.getByRole('link', { name: 'VIEW SAVED MEMORIES' }).click();
+      await page.waitForURL(base + '/memory');
       await visible(name);
       await page.reload();
       await visible(name);
