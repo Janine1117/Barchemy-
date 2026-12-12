@@ -21,7 +21,8 @@ const server = http.createServer((req, res) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => { errors.push(error.message); console.error('BROWSER ERROR:', error.stack); });
+    page.on('console', message => { if (['error', 'warning'].includes(message.type())) console.error('BROWSER CONSOLE:', message.text()); });
     const go = async route => { const response = await page.goto(base + route); assert.equal(response.status(), 200); };
     const visible = text => page.getByText(text, { exact: true }).filter({ visible: true }).waitFor({ state: 'visible' });
     const body = () => page.locator('body').innerText();
