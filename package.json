@@ -7,7 +7,7 @@
     "start": "expo start",
     "web": "expo start --web",
     "build": "expo export -p web",
-    "postinstall": "node scripts/fix-expo-web-history.cjs"
+    "postinstall": "node scripts/fix-expo-query-string.cjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~5.0.4",
