@@ -34,3 +34,7 @@ jobs:
         run: npx expo export --platform web
       - name: Confirm website export exists
         run: test -f dist/index.html
+      - name: Install Chromium for exported-preview checks
+        run: npx playwright install --with-deps chromium
+      - name: Verify exported preview in a mobile-sized browser
+        run: node tests/browser-preview.cjs
