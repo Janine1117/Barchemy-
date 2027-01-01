@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { guidedResponse, type Mood } from "../Lib/jbink";
+import { guidedResponse, previewQuestions, type Mood } from "../Lib/jbink";
 type Message = { from: "guest" | "jbink"; text: string; mood?: Mood };
 const choices: {label:string;mood:Mood}[] = [
  {label:"Something fruity",mood:"fruity"},
@@ -24,6 +24,7 @@ export default function Ask() {
  const [used,setUsed]=useState(0);
  const [ready,setReady]=useState(false);
  const count=useRef(0);
+ const input=useRef<TextInput>(null);
  useEffect(()=>{ try { const n=Number(globalThis.localStorage?.getItem("barchemy.preview.responses.v1") || 0); count.current=Number.isFinite(n)?Math.min(10,Math.max(0,Math.floor(n))):0; } catch {} setUsed(count.current); setReady(true); },[]);
  function send() {
    const text=draft.trim();
@@ -49,8 +50,12 @@ export default function Ask() {
    </View>)}
    <Text style={styles.eyebrow}>{ready ? `${10-used} OF 10 COMPLIMENTARY RESPONSES REMAIN` : "LOADING PREVIEW"}</Text>
    {used>=10 ? <View style={styles.card}><Text style={styles.title}>Good taste deserves an encore.</Text><Text style={styles.copy}>You have enjoyed your ten complimentary guided responses. Founder’s Edition and expanded J.Bink conversations are coming soon. No purchase is required to continue exploring recipes and Academy.</Text><Link href="/experience" style={styles.link}>KEEP EXPLORING →</Link></View> : <>
-   <TextInput editable={ready} maxLength={500} accessibilityLabel="Message J.Bink" value={draft} onChangeText={setDraft} onSubmitEditing={send} returnKeyType="send" placeholder="Ask J.Bink a question..." placeholderTextColor="#BDB4BE" style={styles.input}/>
-   <Pressable accessibilityRole="button" disabled={!ready} onPress={send} style={styles.button}><Text style={styles.buttonText}>SEND MESSAGE →</Text></Pressable></>}
+   <TextInput ref={input} editable={ready} maxLength={500} accessibilityLabel="Message J.Bink" value={draft} onChangeText={setDraft} onSubmitEditing={send} returnKeyType="send" placeholder="Ask J.Bink a question..." placeholderTextColor="#BDB4BE" style={styles.input}/>
+   <Pressable accessibilityRole="button" disabled={!ready} onPress={send} style={styles.button}><Text style={styles.buttonText}>SEND MESSAGE →</Text></Pressable>
+   <Text style={styles.eyebrow}>TRY ASKING J.BINK</Text>
+   <Text style={styles.copy}>Tap a question to fill your message, then send when ready. Each reply uses one of your ten complimentary responses. For My Bar suggestions, add ingredients first.</Text>
+   {previewQuestions.map(question=><Pressable key={question} accessibilityRole="button" disabled={!ready} onPress={()=>{setDraft(question);input.current?.focus();}} style={styles.choice}><Text style={styles.copy}>{question}</Text></Pressable>)}
+   </>}
    <Text style={styles.eyebrow}>CHOOSE A MOOD</Text>
    {choices.map(item=><Link key={item.mood} href={{pathname:"/first-pour",params:{mood:item.mood}}} style={styles.choice}>{item.label} →</Link>)}
    <Link href="/my-bar" style={styles.link}>VISIT MY BAR →</Link>

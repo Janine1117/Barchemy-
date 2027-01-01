@@ -59,3 +59,16 @@ export function guidedResponse(text:string,previousMood?:Mood):Reply {
  if(mood){const recipe=recipeOptions.find(r=>r.mood===mood)!;return {mood,response:recipe.name+" uses "+recipe.needs.map(group=>group[0]).join(", ")+". "+(mood==="bold"?"This is a stirred, spirit-forward option.":mood==="surprise"?"This is the rum-and-pineapple tropical option.":mood==="fruity"?"This is the tequila-and-lime citrus option.":"This is the whiskey-and-lemon sour option.")+" Open the guided recipe for exact amounts and steps."};}
  return {response:"I can help with four guided recipes, saved My Bar matches, zero-proof ideas, and Academy basics. Tell me a flavor or name a recipe. Open-ended AI chat is still in development."};
 }
+
+export const previewQuestions = [
+  "Can you recommend something fruity?",
+  "How do I make an Old Fashioned?",
+  "What's in the Barchemy House Sour?",
+  "Can you suggest something tropical with rum?",
+  "How can I make the House Sour less sweet?",
+  "What can I make with the ingredients in My Bar?",
+  "Can you suggest a zero-proof drink?",
+  "When should I shake a cocktail?",
+  "When should I stir a cocktail?",
+  "How do I use a jigger?"
+] as const;
