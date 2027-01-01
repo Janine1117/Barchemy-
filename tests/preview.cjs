@@ -46,9 +46,14 @@ function load(path) {
   blocked = false;
   const Ask = load('app/ask.tsx').default;
   await act(async () => { tree = create(React.createElement(Ask)); });
+  const sendButton = () => tree.root.findAllByType('Pressable').find(button => button.props.children?.props?.children === 'SEND MESSAGE →');
+  const questionButton = tree.root.findAllByType('Pressable').find(button => button.props.children?.props?.children === 'Can you recommend something fruity?');
+  await act(async () => questionButton.props.onPress());
+  assert.equal(tree.root.findByType('TextInput').props.value, 'Can you recommend something fruity?');
+  assert.equal(saved.get('barchemy.preview.responses.v1'), undefined, 'selecting a question does not spend a response');
   for (let i = 0; i < 10; i++) {
     await act(async () => tree.root.findByType('TextInput').props.onChangeText('Something fruity'));
-    await act(async () => tree.root.findByType('Pressable').props.onPress());
+    await act(async () => sendButton().props.onPress());
     assert.equal(saved.get('barchemy.preview.responses.v1'), String(i + 1));
   }
   assert.equal(tree.root.findAllByType('TextInput').length, 0, 'ten responses remove message input');
