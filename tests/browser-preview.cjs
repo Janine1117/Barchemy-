@@ -36,13 +36,31 @@ const server = http.createServer((req, res) => {
     await page.getByRole('button', { name: 'I CONFIRM I AM OF LEGAL DRINKING AGE', exact: true }).click();
     await page.getByLabel('Message J.Bink').waitFor();
     console.log('PASS: direct-route age confirmation and policy navigation');
-    for (let i = 0; i < 10; i++) {
-      await page.getByLabel('Message J.Bink').fill(i % 2 ? 'Something bold' : 'Something fruity');
+    const questions = [
+  "Can you recommend something fruity?",
+  "How do I make an Old Fashioned?",
+  "What's in the Barchemy House Sour?",
+  "Can you suggest something tropical with rum?",
+  "How can I make the House Sour less sweet?",
+  "What can I make with the ingredients in My Bar?",
+  "Can you suggest a zero-proof drink?",
+  "When should I shake a cocktail?",
+  "When should I stir a cocktail?",
+  "How do I use a jigger?"
+];
+    const replies = ['Honey Lime Margarita uses', 'Classic Old Fashioned uses', 'Barchemy House Sour uses', 'Pineapple Sunset uses', 'start with less syrup', 'Your My Bar is empty', 'For a zero-proof spritz', 'Shake citrus drinks', 'Stir spirit-forward drinks', 'A jigger measures portions'];
+    for (let i = 0; i < questions.length; i++) {
+      await page.getByRole('button', { name: questions[i], exact: true }).click();
+      assert.equal(await page.getByLabel('Message J.Bink').inputValue(), questions[i]);
+      await visible(`${10 - i} OF 10 COMPLIMENTARY RESPONSES REMAIN`);
       await page.getByRole('button', { name: 'SEND MESSAGE', exact: false }).click();
       await visible(`${9 - i} OF 10 COMPLIMENTARY RESPONSES REMAIN`);
+      assert((await body()).includes(replies[i]), 'guided reply for ' + questions[i]);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'question list horizontal overflow');
     }
     await visible('Good taste deserves an encore.');
     assert.equal(await page.getByLabel('Message J.Bink').count(), 0);
+    assert.equal(await page.getByRole('button', { name: questions[0], exact: true }).count(), 0);
     await page.reload();
     await visible('0 OF 10 COMPLIMENTARY RESPONSES REMAIN');
     console.log('PASS: ten responses, input removed at limit, allowance survives reload');
